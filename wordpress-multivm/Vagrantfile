@@ -1,0 +1,31 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "bento/ubuntu-26.04"
+  config.vm.box_version = "202606.01.0"
+
+  # Provisioning scripts are uploaded separately by Vagrant.
+  config.vm.synced_folder ".", "/vagrant", disabled: true
+
+  config.vm.define "mysql" do |db|
+    db.vm.hostname = "mysql"
+    db.vm.network "private_network", ip: "192.168.56.11"
+
+    db.vm.provider "virtualbox" do |vb|
+      vb.memory = 2048
+      vb.cpus = 1
+    end
+
+    db.vm.provision "shell", path: "provision/mysql.sh"
+  end
+
+  config.vm.define "wordpress" do |web|
+    web.vm.hostname = "wordpress"
+    web.vm.network "private_network", ip: "192.168.56.10"
+
+    web.vm.provider "virtualbox" do |vb|
+      vb.memory = 2048
+      vb.cpus = 1
+    end
+
+    web.vm.provision "shell", path: "provision/wordpress.sh"
+  end
+end

@@ -1,0 +1,9 @@
+# Vagrant state includes private SSH keys.
+**/.vagrant/
+.env
+.env.*
+!.env.example
+*.sql
+*.sql.gz
+*.tar.gz
+db-password
